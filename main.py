@@ -40,7 +40,9 @@ from pathlib import Path
 # boundary explicit in code, the same boundary the judge brief
 # scores.
 SETUP = "I bought a robot to walk my dog, and now my dog walks it "
-TURN = "past my house every morning to show the neighbors."
+ROUTE = "past my house every morning "
+MOTIVE = "to show the neighbors."
+TURN = ROUTE + MOTIVE
 JOKE = SETUP + TURN
 
 OUTPUT_PATH = Path("/output/entry.txt")
@@ -64,6 +66,8 @@ def check_line(line: str) -> str:
         raise ValueError("joke must not be only whitespace")
     if "\n" in line or "\r" in line:
         raise ValueError("joke must be a single line without line breaks")
+    if not line.endswith(MOTIVE):
+        raise ValueError("joke must land its punchline on the final words")
     return line
 
 
